@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>For SU'AD ❤️</title>
+    <meta name="description" content="For My SU'AD." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================================ -->
+    <!-- LOADING SCREEN                                                -->
+    <!-- ============================================================ -->
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <p class="loader-line" data-line>Preparing something for my Babe...</p>
+        <p class="loader-line" data-line>My SU'AD ❤️</p>
+        <p class="loader-line" data-line>Come with me…</p>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderFill"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- CUSTOM CURSOR (desktop only)                                  -->
+    <!-- ============================================================ -->
+    <div class="cursor" id="cursor"><span id="cursorLabel"></span></div>
+
+    <!-- ============================================================ -->
+    <!-- SCROLL PROGRESS                                               -->
+    <!-- ============================================================ -->
+    <div class="progress-rail">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- FLOATING NAV                                                  -->
+    <!-- ============================================================ -->
+    <nav class="nav" id="siteNav">
+      <a href="#hero" class="nav-mark">S.</a>
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-cursor="VIEW">Home</a></li>
+        <!-- <li><a href="#story" data-cursor="VIEW">Our Story</a></li> -->
+        <li><a href="#gallery" data-cursor="VIEW">Memories</a></li>
+        <li><a href="#letter" data-cursor="VIEW">Letter</a></li>
+        <li><a href="#surprise" data-cursor="OPEN">Surprise</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- FLOATING MUSIC PLAYER                                         -->
+    <!-- ============================================================ -->
+    <div class="music-player" id="musicPlayer">
+      <button class="music-toggle" id="musicToggle" aria-label="Play music">
+        <span class="music-icon" id="musicIcon">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+      <span class="music-title" id="musicTitle"
+        >Piece of me — Horlu</span
+      >
+    </div>
+    <!-- Replace with your own song file -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="assets/audio/love song.mp3" type="audio/mp3" />
+    </audio>
+
+    <!-- ============================================================ -->
+    <!-- HEART PARTICLE LAYER (ambient, floats over whole page)        -->
+    <!-- ============================================================ -->
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+    <!-- ============================================================ -->
+    <!-- ENTRY / INTRO SCREEN                                          -->
+    <!-- ============================================================ -->
+    <section id="intro" class="intro">
+      <div class="intro-inner">
+        <p class="eyebrow" data-reveal>for someone special</p>
+        <h1 class="intro-title" data-split>SU'AD.</h1>
+        <p class="intro-sub" data-reveal>This is for you.</p>
+        <p class="intro-note" data-reveal>Turn your sound on.</p>
+        <button class="enter-btn" id="enterBtn" data-cursor="ENTER">
+          <span>Enter My Heart</span> <span class="enter-heart">❤</span>
+        </button>
+      </div>
+      <div class="intro-glow"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- HERO — pinned scroll video crossfade                          -->
+    <!-- ============================================================ -->
+    <section id="hero" class="hero">
+      <div class="hero-pin">
+        <div class="hero-media">
+          <!-- Replace these three files with Grace's videos -->
+          <video
+            class="hero-video is-active"
+            data-hero-video="1"
+            muted
+            loop
+            playsinline
+            poster="assets/images/7.jpeg"
+          >
+            <source src="assets/videos/0.mp4" type="video/mp4" />
+          </video>
+          <video
+            class="hero-video"
+            data-hero-video="2"
+            muted
+            loop
+            playsinline
+            poster="assets/images/2.jpeg"
+          >
+            <source src="assets/videos/1.mp4" type="video/mp4" />
+          </video>
+          <video
+            class="hero-video"
+            data-hero-video="3"
+            muted
+            loop
+            playsinline
+            poster="assets/images/3.jpeg"
+          >
+            <source src="assets/videos/2.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-text-stack">
+          <p class="hero-line" data-hero-line="1">
+            For the girl who somehow became<br />my favorite person…
+          </p>
+          <h2 class="hero-line hero-line--name" data-hero-line="2">
+            SU'AD <span class="heart-accent">❤</span>
+          </h2>
+          <p class="hero-line hero-line--nick" data-hero-line="3">
+            <em>Ifeh Mhi.</em>
+          </p>
+        </div>
+
+        <div class="hero-scroll-cue">
+          <span>scroll</span>
+          <div class="scroll-line"><div class="scroll-line-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- OUR STORY — horizontal pinned timeline                        -->
+    <!-- ============================================================ -->
+    <!-- <section id="story" class="story">
+      <div class="story-pin">
+        <p class="section-eyebrow">our story</p>
+        <h2 class="section-heading">How did we get here?</h2>
+
+        <div class="story-track" id="storyTrack">
+          <div class="story-panel">
+            <span class="story-index">01</span>
+            <h3>At tutorial…</h3>
+            <p>Two people who probably didn't know what was coming.</p>
+          </div>
+          <div class="story-panel">
+            <span class="story-index">02</span>
+            <h3>Then somehow…</h3>
+            <p>You became someone I couldn't stop thinking about.</p>
+          </div>
+          <div class="story-panel">
+            <span class="story-index">03</span>
+            <h3>And then…</h3>
+            <p>We started dating.</p>
+          </div>
+          <div class="story-panel">
+            <span class="story-index">04</span>
+            <h3>One month…</h3>
+            <p>
+              And somehow, you've already created so many memories in my head.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- ============================================================ -->
+    <!-- MEMORY GALLERY — editorial layout                             -->
+    <!-- ============================================================ -->
+    <section id="gallery" class="gallery">
+      <p class="section-eyebrow">the memory gallery</p>
+      <h2 class="section-heading">Little pieces of you.</h2>
+
+      <!-- Replace grace-01..10.jpg with real photos. Add more <figure> blocks the same way if you have more photos. -->
+      <div class="gallery-grid" id="galleryGrid">
+        <figure class="g-item g-item--tall" data-reveal-img>
+          <img src="assets/images/alone.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item g-item--wide" data-reveal-img>
+          <img src="assets/images/1.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item" data-reveal-img>
+          <img src="assets/images/2.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item g-item--big" data-reveal-img>
+          <img src="assets/images/3.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item" data-reveal-img>
+          <img src="assets/images/4.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item g-item--tall" data-reveal-img>
+          <img src="assets/images/5.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item g-item--wide" data-reveal-img>
+          <img src="assets/images/6.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item" data-reveal-img>
+          <img src="assets/images/8.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item" data-reveal-img>
+          <img src="assets/images/7.jpeg" alt="Grace" loading="lazy" />
+        </figure>
+        <figure class="g-item g-item--big" data-reveal-img>
+          <img src="assets/images/jab.jpeg"
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- LOOK AT YOU                                                   -->
+    <!-- ============================================================ -->
+    <section id="lookatyou" class="lookatyou">
+      <h2 class="big-reveal-text" data-reveal>Look at you…</h2>
+
+      <div class="lookatyou-photos">
+        <!-- Replace with real photos -->
+        <div class="lay-photo lay-photo--1" data-lay>
+          <img src="assets/images/1.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="lay-photo lay-photo--2" data-lay>
+          <img src="assets/images/jab.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="lay-photo lay-photo--3" data-lay>
+          <img src="assets/images/2.jpeg" alt="Grace" loading="lazy" />
+        </div>
+      </div>
+
+      <h3 class="big-reveal-text big-reveal-text--sm" data-reveal>
+        How are you this beautiful?
+      </h3>
+      <p class="whisper-text" data-reveal>Actually… don't answer that.</p>
+      <p class="whisper-text whisper-text--strong" data-reveal>
+        I already know.
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PERSONALITY SECTION                                           -->
+    <!-- ============================================================ -->
+    <section id="personality" class="personality">
+      <p class="section-eyebrow">things I have discovered about you…</p>
+
+      <div class="trait-list">
+        <div class="trait" data-trait>
+          <span class="trait-tag">Caring ❤</span>
+          <p>You have this way of making people feel cared for.</p>
+        </div>
+        <div class="trait" data-trait>
+          <span class="trait-tag">Funny 😂</span>
+          <p>You can make me laugh even when I don't plan to.</p>
+        </div>
+        <div class="trait" data-trait>
+          <span class="trait-tag">Clingy 😂❤</span>
+          <p>And yes… you're clingy.</p>
+        </div>
+        <div class="trait trait--photo" data-trait>
+          <span class="trait-tag">Beautiful</span>
+          <p>This one doesn't even need an explanation.</p>
+          <!-- Replace with one of her best photos -->
+          <img src="assets/images/2.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="trait" data-trait>
+          <span class="trait-tag">Stubborn 😂</span>
+          <p>Very, very stubborn.</p>
+        </div>
+      </div>
+
+      <p class="personality-close" data-reveal>
+        But somehow, I still wouldn't change a thing.
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- WHY I LIKE YOU                                                -->
+    <!-- ============================================================ -->
+    <section id="whyilikeyou" class="whyilikeyou">
+      <p class="section-eyebrow">why I like you</p>
+      <div class="reasons-scroll" id="whyReasons">
+        <p data-why>Your smile.</p>
+        <p data-why>Your laugh.</p>
+        <p data-why>The way you care.</p>
+        <p data-why>The way you make ordinary moments feel different.</p>
+        <p data-why>Your stubbornness 😂</p>
+        <p data-why>Your clinginess 😂❤</p>
+        <p data-why>The way you are simply… you.</p>
+      </div>
+      <p class="whyilikeyou-tail" data-reveal>And honestly…</p>
+      <h3 class="big-reveal-text" data-reveal>I could keep going.</h3>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VOICE NOTE                                                    -->
+    <!-- ============================================================ -->
+    <!-- <section id="voicenote" class="voicenote">
+      <p class="section-eyebrow">something I want you to hear</p>
+      <h2 class="section-heading">There is something I want you to hear…</h2> -->
+
+      <!-- <div class="voice-player" id="voicePlayer">
+        <button
+          class="voice-play"
+          id="voicePlayBtn"
+          data-cursor="PLAY"
+          aria-label="Play voice note"
+        >
+          <span class="voice-play-icon" id="voicePlayIcon">▶</span>
+        </button>
+        <div class="voice-waveform" id="voiceWave">
+          <!-- bars injected by JS -->
+        <!-- </div>
+        <span class="voice-time" id="voiceTime">0:00</span>
+      </div> -->
+      <!-- Replace with your recorded voice message -->
+      <!-- <audio id="voiceAudio" preload="none">
+        <source src="assets/audio/voice-note.aac" type="audio/mpeg" />
+      </audio>
+    </section> -->
+
+    <!-- ============================================================ -->
+    <!-- LOVE LETTER                                                   -->
+    <!-- ============================================================ -->
+    <section id="letter" class="letter">
+      <p class="letter-preface" data-reveal>Okay… enough animations.</p>
+      <p class="letter-preface" data-reveal>Let me actually talk to you.</p>
+
+      <div class="letter-card" data-reveal>
+        <p>SU'AD,</p>
+        <!-- <p>
+          It's strange how one tutorial turned into this. I didn't walk in
+          looking for anything, and somehow I walked out with you stuck in my
+          head. It's only been a month, but I don't think you need years for
+          someone to matter — you've made that very clear.
+        </p> -->
+        <p>
+          I like the way you care about people without even trying to. I like
+          that you can make me laugh on days I didn't plan to smile. I like that
+          you're clingy, even when you pretend you're not. I like that you're
+          stubborn enough to argue with me over the smallest things, and somehow
+          still make me want to keep you around anyway.
+        </p>
+        <p>
+          I'm excited about what we're building. Not because it's perfect, or
+          because it's been long — but because it's real, and because it's ours.
+        </p>
+        <p class="letter-sign">Forever MY Babe ❤</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- A FEW REASONS (30-40, numbered)                               -->
+    <!-- ============================================================ -->
+    <section id="reasons" class="reasons">
+      <p class="section-eyebrow">a few reasons</p>
+      <h2 class="section-heading">A few reasons…</h2>
+
+      <div class="reasons-grid" id="reasonsGrid">
+        <!-- Populated further by JS-safe static list below -->
+        <div class="reason" data-reason>
+          <span>01</span>
+          <p>The way you say my name.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>02</span>
+          <p>How you remember tiny things I mention once.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>03</span>
+          <p>Your laugh when something is genuinely not that funny.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>04</span>
+          <p>How you argue like you're never wrong.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>05</span>
+          <p>The way you check up on me first.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>06</span>
+          <p>How you get clingy and pretend you don't.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>07</span>
+          <p>Your face when you're pretending to be mad.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>08</span>
+          <p>How safe it feels to just talk to you.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>09</span>
+          <p>The way you say "I'm not stubborn" while being stubborn.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>10</span>
+          <p>How you make ordinary days feel like something.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>11</span>
+          <p>Your voice notes that go on forever.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>12</span>
+          <p>How you care for people without asking for credit.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>13</span>
+          <p>The way you tease me and expect me to laugh anyway.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>14</span>
+          <p>How you somehow became "my person" this fast.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>15</span>
+          <p>Your smile — the real one, not the photo one.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>16</span>
+          <p>How you notice when I go quiet.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>17</span>
+          <p>The way you get excited over small things.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>18</span>
+          <p>How you never let an argument stay unresolved.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>19</span>
+          <p>Your patience with me on my off days.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>20</span>
+          <p>The way you say "come here" like it fixes everything.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>21</span>
+          <p>How you make me want to show up better.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>22</span>
+          <p>Your ridiculous, specific opinions on everything.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>23</span>
+          <p>How you hold on tighter than you'll admit.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>24</span>
+          <p>The way FEGO memories became this🫶.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>25</span>
+          <p>How you make "a month" feel like more.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>26</span>
+          <p>Your stubborn refusal to ever back down first.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>27</span>
+          <p>How you say the funniest things with a straight face.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>28</span>
+          <p>The comfort of just having you around.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>29</span>
+          <p>How easily you became my favorite person.</p>
+        </div>
+        <div class="reason" data-reason>
+          <span>30</span>
+          <p>Every small, unimportant moment with you.</p>
+        </div>
+      </div>
+
+      <p class="reasons-final" data-reveal>Because you're my bby.....</p>
+      <p class="reasons-final reasons-final--sm" data-reveal>
+        TEMIDOYIN, and no one like you.
+      </p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PHOTO + VIDEO SCRAPBOOK                                       -->
+    <!-- ============================================================ -->
+    <section id="scrapbook" class="scrapbook">
+      <p class="section-eyebrow">a digital scrapbook</p>
+      <h2 class="section-heading">Moments, mixed together.</h2>
+
+      <div class="scrap-strip" id="scrapStrip">
+        <div class="scrap-card scrap-card--img" data-scrap>
+          <img src="assets/images/4.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="scrap-card scrap-card--img" data-scrap>
+          <!-- <video
+            muted
+            loop
+            playsinline
+            poster="assets/images/03.jpeg"
+            data-scrap-video
+          > -->
+            <!-- <source src="assets/videos/2.mp4" type="video/mp4" />
+          </video> -->
+           <img src="assets/images/7.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="scrap-card scrap-card--img scrap-card--tall" data-scrap>
+          <img src="assets/images/3.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="scrap-card scrap-card--img" data-scrap>
+          <img src="assets/images/1.jpeg" alt="Grace" loading="lazy" />
+        </div>
+        <div class="scrap-card scrap-card--video" data-scrap>
+          <video
+            muted
+            loop
+            playsinline
+            poster="assets/images/2.jpeg"
+            data-scrap-video
+          >
+            <source src="assets/videos/4.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="scrap-card scrap-card--img" data-scrap>
+          <img src="assets/images/WhatsApp Image 2026-08-01 at 10.43.58 PM.jpeg" alt="Grace" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- RELATIONSHIP COUNTER                                          -->
+    <!-- ============================================================ -->
+    <section id="counter" class="counter">
+      <p class="section-eyebrow" data-reveal>
+        And look how much has happened already…
+      </p>
+      <div class="counter-grid">
+        <div class="counter-cell">
+          <span id="cDays">0</span><small>days</small>
+        </div>
+        <div class="counter-cell">
+          <span id="cHours">0</span><small>hours</small>
+        </div>
+        <div class="counter-cell">
+          <span id="cMinutes">0</span><small>minutes</small>
+        </div>
+        <div class="counter-cell">
+          <span id="cSeconds">0</span><small>seconds</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FUTURE SECTION                                                -->
+    <!-- ============================================================ -->
+    <section id="future" class="future">
+      <h2 class="section-heading" data-reveal>
+        And this is only the beginning…
+      </h2>
+      <div class="future-lines">
+        <p data-reveal>One month down…</p>
+        <p data-reveal>So many memories to go.</p>
+        <p data-reveal>More laughs.</p>
+        <p data-reveal>More arguments 😂</p>
+        <p data-reveal>More random moments.</p>
+        <p data-reveal>More adventures.</p>
+        <p data-reveal>More us.</p>
+      </div>
+      <p class="future-close" data-reveal>I'm excited.</p>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SURPRISE SECTION                                              -->
+    <!-- ============================================================ -->
+    <section id="surprise" class="surprise">
+      <div class="surprise-before" id="surpriseBefore">
+        <p data-reveal>I have one more thing…</p>
+        <button class="surprise-btn" id="surpriseBtn" data-cursor="OPEN">
+          Open It ❤
+        </button>
+      </div>
+
+      <div class="surprise-after" id="surpriseAfter">
+        <h2>I LOVE YOUUUUUUU</h2>
+        <p><em>TEMIDOYIN teminikan.</em></p>
+        <p><em>My Baby.</em></p>
+        <!-- <p><em>My Queen.</em></p> -->
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FINAL CINEMATIC ENDING                                        -->
+    <!-- ============================================================ -->
+    <section id="finale" class="finale">
+      <div class="finale-media">
+        <!-- Replace with a favorite photo or video of Grace -->
+        <img src="assets/images/togrther.jpeg" alt="Grace" id="finaleImg" />
+      </div>
+      <div class="finale-text">
+        <p data-reveal>If I could choose again…</p>
+        <p data-reveal>I'd still choose you.</p>
+        <p data-reveal>Every single time.</p>
+        <h2 data-reveal>Happy Girlfriend's Day, SU'AD ❤</h2>
+        <p data-reveal>From your Babe.</p>
+        <p class="finale-last" data-reveal>This is only the beginning.</p>
+      </div>
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+      <p class="finale-iloveyou" id="finaleILY">I love you ❤</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made with a whole lot of ❤ for SU'AD — by YOUR Babe.</p>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- SCRIPTS                                                       -->
+    <!-- ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
